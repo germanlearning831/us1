@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <title>Admin Dashboard - ÖSD Zertifikat A1</title>
+    <style>
+        :root {
+            --primary: #2f2a24;
+            --accent: #8a7c6a;
+            --success: #2f7b3a;
+            --error: #b24a3a;
+            --bg: #f6f1e7;
+            --card-bg: #fdfbf7;
+            --border: #d8cdbd;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            background: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background: linear-gradient(180deg, #fdfbf7 0%, #f3ecdf 100%);
+            border-bottom: 2px solid var(--border);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .header p {
+            margin: 0.5rem 0 0;
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-button {
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            margin-bottom: -2px;
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-button:hover {
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .control-group input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fffdf8;
+            min-height: 44px;
+        }
+
+        .control-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: linear-gradient(180deg, #4a4238 0%, #2f2a24 100%);
+            color: #fffef9;
+            border: none;
+            padding: 0.65rem 1.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            min-height: 44px;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+
+        .btn:hover {
+            background: linear-gradient(180deg, #5a5248 0%, #3f3a34 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: #9a8c7a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin: 0.25rem 0 0;
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f3ecdf;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid #ede8df;
+        }
+
+        tbody tr:hover {
+            background: #faf7f0;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .score.high {
+            color: var(--success);
+        }
+
+        .score.medium {
+            color: #d97706;
+        }
+
+        .score.low {
+            color: var(--error);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--accent);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--accent);
+        }
+
+        .export-btn {
+            margin-left: auto;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .controls {
+                padding: 1rem;
+            }
+
+            .controls-row {
+                flex-direction: column;
+            }
+
+            .control-group {
+                width: 100%;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🎓 Admin Dashboard</h1>
+        <p>ÖSD Zertifikat A1 - Prüfungsergebnisse</p>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="controls-row">
+                <div class="control-group">
+                    <label>Von Datum:</label>
+                    <input type="date" id="date-from">
+                </div>
+                <div class="control-group">
+                    <label>Bis Datum:</label>
+                    <input type="date" id="date-to">
+                </div>
+                <button class="btn" onclick="loadData()">Laden</button>
+                <button class="btn btn-secondary export-btn" onclick="exportToCSV()">CSV Export</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('lesen')">📖 Lesen</button>
+            <button class="tab-button" onclick="switchTab('horen')">🎧 Hören</button>
+        </div>
+
+        <!-- LESEN Tab -->
+        <div id="lesen-tab" class="tab-content active">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number" id="les-count">0</div>
+                    <div class="label">Gesamt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="les-avg-score">0</div>
+                    <div class="label">⌀ Punkte</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="les-best-score">0</div>
+                    <div class="label">Beste Note</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="les-worst-score">0</div>
+                    <div class="label">Schlechteste Note</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div id="les-loading" class="loading" style="display: none;">⏳ Daten werden geladen...</div>
+                <div id="les-empty-state" class="empty-state" style="display: none;"><div class="icon">📋</div>Keine Lesen-Ergebnisse gefunden</div>
+                <table id="les-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Datum/Zeit</th>
+                            <th>Name</th>
+                            <th>E-Mail</th>
+                            <th>Aufgabe 1</th>
+                            <th>Aufgabe 2</th>
+                            <th>Aufgabe 3</th>
+                            <th>Gesamt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="les-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HOREN Tab -->
+        <div id="horen-tab" class="tab-content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number" id="hor-count">0</div>
+                    <div class="label">Gesamt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="hor-avg-score">0</div>
+                    <div class="label">⌀ Punkte</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="hor-best-score">0</div>
+                    <div class="label">Beste Note</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="hor-worst-score">0</div>
+                    <div class="label">Schlechteste Note</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div id="hor-loading" class="loading" style="display: none;">⏳ Daten werden geladen...</div>
+                <div id="hor-empty-state" class="empty-state" style="display: none;"><div class="icon">📋</div>Keine Hören-Ergebnisse gefunden</div>
+                <table id="hor-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Datum/Zeit</th>
+                            <th>Name</th>
+                            <th>E-Mail</th>
+                            <th>Aufgabe 1</th>
+                            <th>Aufgabe 2</th>
+                            <th>Aufgabe 3</th>
+                            <th>Gesamt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hor-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpHk8uLcCs1A9KVWRe_eOcdRGmmV651zS-mL30-Ur7rDZupDaAp46FgBYOQoxdGG4m/exec';
+        let allData = [];
+        let currentTab = 'lesen';
+
+        const today = new Date();
+        const thirtyDaysAgo = new Date(today);
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+        
+        document.getElementById('date-from').valueAsDate = thirtyDaysAgo;
+        document.getElementById('date-to').valueAsDate = today;
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+            filterAndDisplayData();
+        }
+
+        async function loadData() {
+            document.getElementById('les-loading').style.display = 'block';
+            document.getElementById('hor-loading').style.display = 'block';
+            document.getElementById('les-empty-state').style.display = 'none';
+            document.getElementById('hor-empty-state').style.display = 'none';
+            document.getElementById('les-table').style.display = 'none';
+            document.getElementById('hor-table').style.display = 'none';
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getData');
+                const data = await response.json();
+                allData = data.data || [];
+                filterAndDisplayData();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('les-loading').style.display = 'none';
+                document.getElementById('hor-loading').style.display = 'none';
+                document.getElementById('les-empty-state').style.display = 'block';
+                document.getElementById('hor-empty-state').style.display = 'block';
+            }
+        }
+
+        function filterAndDisplayData() {
+            const dateFrom = new Date(document.getElementById('date-from').value);
+            const dateTo = new Date(document.getElementById('date-to').value);
+            dateTo.setHours(23, 59, 59, 999);
+
+            const lesData = allData.filter(row => {
+                const rowDate = new Date(row.timestamp);
+                return row.sheet === 'LES' && rowDate >= dateFrom && rowDate <= dateTo;
+            });
+
+            const horData = allData.filter(row => {
+                const rowDate = new Date(row.timestamp);
+                return row.sheet === 'HOR' && rowDate >= dateFrom && rowDate <= dateTo;
+            });
+
+            displayLesen(lesData);
+            displayHoren(horData);
+        }
+
+        function displayLesen(data) {
+            const tbody = document.getElementById('les-body');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                document.getElementById('les-loading').style.display = 'none';
+                document.getElementById('les-empty-state').style.display = 'block';
+                document.getElementById('les-table').style.display = 'none';
+                updateLesenStats([]);
+                return;
+            }
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                const date = new Date(row.timestamp);
+                const formattedDate = date.toLocaleString('de-DE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const scoreClass = row.score >= 20 ? 'high' : row.score >= 12 ? 'medium' : 'low';
+                tr.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${row.name}</td>
+                    <td>${row.email}</td>
+                    <td>${row.aufgabe1}/10</td>
+                    <td>${row.aufgabe2}/10</td>
+                    <td>${row.aufgabe3}/10</td>
+                    <td><span class="score ${scoreClass}">${row.score}/30</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('les-loading').style.display = 'none';
+            document.getElementById('les-empty-state').style.display = 'none';
+            document.getElementById('les-table').style.display = 'table';
+            updateLesenStats(data);
+        }
+
+        function displayHoren(data) {
+            const tbody = document.getElementById('hor-body');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                document.getElementById('hor-loading').style.display = 'none';
+                document.getElementById('hor-empty-state').style.display = 'block';
+                document.getElementById('hor-table').style.display = 'none';
+                updateHorenStats([]);
+                return;
+            }
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                const date = new Date(row.timestamp);
+                const formattedDate = date.toLocaleString('de-DE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const scoreClass = row.score >= 20 ? 'high' : row.score >= 12 ? 'medium' : 'low';
+                tr.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${row.name}</td>
+                    <td>${row.email}</td>
+                    <td>${row.aufgabe1}/10</td>
+                    <td>${row.aufgabe2}/10</td>
+                    <td>${row.aufgabe3}/10</td>
+                    <td><span class="score ${scoreClass}">${row.score}/30</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('hor-loading').style.display = 'none';
+            document.getElementById('hor-empty-state').style.display = 'none';
+            document.getElementById('hor-table').style.display = 'table';
+            updateHorenStats(data);
+        }
+
+        function updateLesenStats(all) {
+            document.getElementById('les-count').textContent = all.length;
+            if (all.length > 0) {
+                const avgScore = (all.reduce((sum, r) => sum + r.score, 0) / all.length).toFixed(1);
+                const scores = all.map(r => r.score).sort((a, b) => b - a);
+                document.getElementById('les-avg-score').textContent = avgScore;
+                document.getElementById('les-best-score').textContent = scores[0];
+                document.getElementById('les-worst-score').textContent = scores[scores.length - 1];
+            } else {
+                document.getElementById('les-avg-score').textContent = '0';
+                document.getElementById('les-best-score').textContent = '0';
+                document.getElementById('les-worst-score').textContent = '0';
+            }
+        }
+
+        function updateHorenStats(all) {
+            document.getElementById('hor-count').textContent = all.length;
+            if (all.length > 0) {
+                const avgScore = (all.reduce((sum, r) => sum + r.score, 0) / all.length).toFixed(1);
+                const scores = all.map(r => r.score).sort((a, b) => b - a);
+                document.getElementById('hor-avg-score').textContent = avgScore;
+                document.getElementById('hor-best-score').textContent = scores[0];
+                document.getElementById('hor-worst-score').textContent = scores[scores.length - 1];
+            } else {
+                document.getElementById('hor-avg-score').textContent = '0';
+                document.getElementById('hor-best-score').textContent = '0';
+                document.getElementById('hor-worst-score').textContent = '0';
+            }
+        }
+
+        function exportToCSV() {
+            const dateFrom = document.getElementById('date-from').value;
+            const dateTo = document.getElementById('date-to').value;
+            const filterFrom = new Date(dateFrom);
+            const filterTo = new Date(dateTo);
+            filterTo.setHours(23, 59, 59, 999);
+
+            let filtered = allData.filter(row => {
+                const rowDate = new Date(row.timestamp);
+                const sheet = currentTab === 'lesen' ? 'LES' : 'HOR';
+                return row.sheet === sheet && rowDate >= filterFrom && rowDate <= filterTo;
+            });
+
+            if (filtered.length === 0) {
+                alert('Keine Daten zum Exportieren');
+                return;
+            }
+
+            const examName = currentTab === 'lesen' ? 'Lesen' : 'Hören';
+            let csv = 'Datum/Zeit,Name,E-Mail,Aufgabe 1,Aufgabe 2,Aufgabe 3,Gesamt\n';
+            
+            filtered.forEach(row => {
+                const date = new Date(row.timestamp).toLocaleString('de-DE');
+                csv += `"${date}","${row.name}","${row.email}",${row.aufgabe1},${row.aufgabe2},${row.aufgabe3},${row.score}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `osd-${examName.toLowerCase()}-${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.getElementById('date-from').addEventListener('change', filterAndDisplayData);
+        document.getElementById('date-to').addEventListener('change', filterAndDisplayData);
+
+        loadData();
+    </script>
+
+</body>
+
+</html>

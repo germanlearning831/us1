@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <title>ÖSD Zertifikat A1 - Prüfung</title>
+    <style>
+        :root {
+            --primary: #2f2a24;
+            --accent: #8a7c6a;
+            --success: #2f7b3a;
+            --error: #b24a3a;
+            --bg: #f6f1e7;
+            --card-bg: #fdfbf7;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            background: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            letter-spacing: 0.02em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #d8cdbd;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #d8cdbd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fffdf8;
+            transition: border-color 0.2s;
+            min-height: 48px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .exam-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .exam-btn {
+            background: linear-gradient(180deg, #4a4238 0%, #2f2a24 100%);
+            color: #fffef9;
+            border: none;
+            padding: 1.5rem 1rem;
+            font-size: 1.1rem;
+            font-family: inherit;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            touch-action: manipulation;
+        }
+
+        .exam-btn .icon {
+            font-size: 2rem;
+        }
+
+        .exam-btn:hover {
+            background: linear-gradient(180deg, #5a5248 0%, #3f3a34 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .exam-btn:active {
+            transform: scale(0.98);
+        }
+
+        .exam-btn:disabled {
+            background: #b6aa98;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-text {
+            text-align: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+                margin: 1rem auto;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo p {
+                font-size: 1rem;
+            }
+
+            .exam-options {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-btn {
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                <h1>🎓 ÖSD Zertifikat A1</h1>
+                <p>Prüfungssystem</p>
+            </div>
+
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Name *</label>
+                    <input type="text" id="student-name" placeholder="Ihr vollständiger Name" required>
+                    <span class="error-message" id="name-error">Bitte geben Sie Ihren Namen ein</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-email">E-Mail *</label>
+                    <input type="email" id="student-email" placeholder="ihre.email@beispiel.de" required>
+                    <span class="error-message" id="email-error">Bitte geben Sie eine gültige E-Mail ein</span>
+                </div>
+
+                <div class="section-title">Wählen Sie Ihre Prüfung:</div>
+
+                <div class="exam-options">
+                    <button type="button" class="exam-btn" id="btn-horen" disabled>
+                        <span class="icon">🎧</span>
+                        <span>Hören</span>
+                    </button>
+                    <button type="button" class="exam-btn" id="btn-lesen" disabled>
+                        <span class="icon">📖</span>
+                        <span>Lesen</span>
+                    </button>
+                </div>
+
+                <div class="info-text">
+                    ⏱ Prüfungsdauer: ca. 25 Minuten<br>
+                    📝 Bitte füllen Sie alle Felder aus, bevor Sie beginnen
+                </div>
+            </form>
+
+            <div class="footer">iut</div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('student-name');
+        const emailInput = document.getElementById('student-email');
+        const btnHoren = document.getElementById('btn-horen');
+        const btnLesen = document.getElementById('btn-lesen');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+
+        // Validate email
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Check if form is valid and enable/disable buttons
+        function validateForm() {
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            
+            const isValid = name.length > 0 && isValidEmail(email);
+            
+            btnHoren.disabled = !isValid;
+            btnLesen.disabled = !isValid;
+        }
+
+        // Add event listeners
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.trim().length > 0) {
+                nameInput.classList.remove('error');
+                nameError.style.display = 'none';
+            }
+            validateForm();
+        });
+
+        emailInput.addEventListener('input', () => {
+            if (isValidEmail(emailInput.value.trim())) {
+                emailInput.classList.remove('error');
+                emailError.style.display = 'none';
+            }
+            validateForm();
+        });
+
+        // Handle exam selection
+        function startExam(examType) {
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+
+            // Validate
+            let hasError = false;
+
+            if (name.length === 0) {
+                nameInput.classList.add('error');
+                nameError.style.display = 'block';
+                hasError = true;
+            }
+
+            if (!isValidEmail(email)) {
+                emailInput.classList.add('error');
+                emailError.style.display = 'block';
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Redirect to exam page with name and email
+            const params = new URLSearchParams({
+                name: name,
+                email: email
+            });
+
+            const url = examType === 'horen' ? 'HOREN.html' : 'LESEN.html';
+            window.location.href = `${url}?${params.toString()}`;
+        }
+
+        btnHoren.addEventListener('click', () => startExam('horen'));
+        btnLesen.addEventListener('click', () => startExam('lesen'));
+
+        // Initial validation
+        validateForm();
+    </script>
+
+</body>
+
+</html>

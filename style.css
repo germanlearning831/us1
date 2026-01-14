@@ -1,0 +1,384 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#101828;
+  --muted:#667085;
+  --accent:#1d4ed8;
+  --border:#e5e7eb;
+  --good:#16a34a;
+  --bad:#dc2626;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.25rem 1.5rem;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+
+.header-left h1{
+  margin:0;
+  font-size:1.25rem;
+  letter-spacing:0.02em;
+}
+
+#sub-header{
+  margin:0.25rem 0 0;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.timer-box{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.5rem 0.75rem;
+  border:1px solid var(--border);
+  border-radius:0.75rem;
+  background:var(--card);
+  font-weight:700;
+}
+
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:1.5rem;
+}
+
+.section-title{
+  margin:1.5rem 0 0.75rem;
+  font-weight:800;
+  color:var(--accent);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  font-size:0.9rem;
+}
+
+.question-card{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem;
+  border:1px solid var(--border);
+  border-radius:0.9rem;
+  background:var(--card);
+  margin-bottom:0.75rem;
+}
+
+.question-text{
+  font-weight:650;
+  line-height:1.35;
+  flex:1;
+}
+
+.question-text span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:1.8rem;
+  height:1.8rem;
+  border-radius:0.5rem;
+  background:#eef2ff;
+  color:#1e3a8a;
+  margin-right:0.5rem;
+  font-weight:800;
+}
+
+.question-input{
+  min-width:220px;
+  display:flex;
+  flex-direction:column;
+  gap:0.35rem;
+  align-items:flex-start;
+}
+
+select{
+  padding:0.55rem 0.75rem;
+  border:1px solid var(--border);
+  border-radius:0.65rem;
+  background:var(--card);
+  font-weight:650;
+  font-size:16px;
+  min-height:44px;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+.feedback-msg{
+  margin-left:0.75rem;
+  font-weight:750;
+  font-size:0.9rem;
+}
+
+.feedback-msg.good{ color:var(--good); }
+.feedback-msg.bad{ color:var(--bad); }
+
+.ads-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:1rem;
+}
+
+@media (max-width: 920px){
+  .ads-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px){
+  header{ 
+    position:static;
+    padding: 1rem;
+  }
+  .container{
+    padding: 1rem;
+  }
+  .ads-grid{ grid-template-columns:1fr; }
+  .question-card{ 
+    flex-direction:column;
+    padding: 0.875rem;
+  }
+  .question-input{ 
+    min-width:unset; 
+    width:100%; 
+  }
+  select{
+    width: 100%;
+  }
+  .section-title{
+    font-size: 0.85rem;
+  }
+}
+
+.ad-card{
+  position:relative;
+  padding:1rem;
+  border:1px solid var(--border);
+  border-radius:0.9rem;
+  background:var(--card);
+  min-height:170px;
+}
+
+.image-card{
+  padding:0.85rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.a3-img{
+  width:100%;
+  height:140px;
+  object-fit:contain;
+}
+
+.a3-text small{
+  display:block;
+  margin-top:0.35rem;
+  color:var(--muted);
+  font-weight:650;
+}
+
+.ad-number{
+  position:absolute;
+  top:-0.6rem;
+  left:-0.6rem;
+  width:2rem;
+  height:2rem;
+  border-radius:0.75rem;
+  background:var(--accent);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+
+.ad-title{
+  display:block;
+  font-weight:900;
+  font-size:1.05rem;
+  margin-bottom:0.2rem;
+}
+
+.ad-subtitle{
+  display:block;
+  color:var(--muted);
+  font-weight:700;
+  margin-bottom:0.6rem;
+}
+
+.ad-content{
+  color:#1f2937;
+  line-height:1.3;
+  font-weight:600;
+}
+
+.ad-footer{
+  margin-top:0.8rem;
+  color:var(--muted);
+  font-weight:650;
+  font-size:0.9rem;
+  word-break:break-word;
+}
+
+.yn-card{
+  margin-top:0.9rem;
+  padding-top:0.85rem;
+  border-top:1px solid var(--border);
+}
+
+.yn-question{
+  font-weight:750;
+  line-height:1.35;
+  margin-bottom:0.55rem;
+}
+
+.yn-options{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  flex-wrap:wrap;
+}
+
+.yn-option{
+  display:inline-flex;
+  align-items:center;
+  gap:0.4rem;
+  padding:0.45rem 0.6rem;
+  border:1px solid var(--border);
+  border-radius:0.65rem;
+  background:var(--card);
+  font-weight:800;
+  cursor:pointer;
+  user-select:none;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.yn-option input{
+  accent-color: var(--accent);
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.yn-option.selected{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.primary-btn{
+  width:100%;
+  margin-top:1.25rem;
+  border:0;
+  padding:0.95rem 1rem;
+  background:var(--accent);
+  color:white;
+  border-radius:0.9rem;
+  font-weight:850;
+  letter-spacing:0.02em;
+  cursor:pointer;
+  font-size:16px;
+  min-height:48px;
+  touch-action: manipulation;
+}
+
+.primary-btn:hover{ filter:brightness(0.95); }
+.primary-btn:active{ transform: scale(0.98); }
+
+#modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(16,24,40,0.45);
+  z-index:20;
+}
+
+#result-modal{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:min(520px, calc(100% - 2rem));
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:1rem;
+  padding:1.25rem;
+  z-index:21;
+}
+
+#result-modal h2{ margin:0 0 0.75rem; }
+
+.admin-only{ display:none; }
+
+/* Mobile-specific optimizations */
+@media (max-width: 480px) {
+  .timer-box {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  .header-left h1 {
+    font-size: 1.1rem;
+  }
+  
+  #sub-header {
+    font-size: 0.85rem;
+  }
+  
+  .question-text {
+    font-size: 0.95rem;
+  }
+  
+  .ad-title {
+    font-size: 0.95rem;
+  }
+  
+  .ad-content {
+    font-size: 0.9rem;
+  }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+  .yn-option:active {
+    background: #f3f4f6;
+  }
+  
+  select:focus,
+  input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Prevent zoom on iOS when focusing inputs */
+@supports (-webkit-touch-callout: none) {
+  select,
+  input,
+  textarea,
+  button {
+    font-size: 16px !important;
+  }
+}

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <title>ÖSD Zertifikat A1 - Lesen Aufgabe 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-left">
+            <h1>ÖSD Zertifikat A1</h1>
+            <p id="sub-header">Lesen • Aufgabe 1</p>
+        </div>
+        <div class="timer-box">
+            <span>⏱</span>
+            <span id="timer-display">25:00</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- User Information Form -->
+        <div class="section-title">Ihre Informationen</div>
+        <div class="question-card" style="flex-direction: column; gap: 1rem;">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; width: 100%;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Name:</label>
+                    <input type="text" id="user-name" placeholder="Ihr Name" style="width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.65rem; font-size: 16px; min-height: 44px;">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">E-Mail:</label>
+                    <input type="email" id="user-email" placeholder="ihre.email@beispiel.de" style="width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.65rem; font-size: 16px; min-height: 44px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Aufgabe 1: Situationen</div>
+        <div id="questions-container"></div>
+
+        <div class="section-title">Aufgabe 1: Anzeigen</div>
+        <div class="ads-grid">
+            <div class="ad-card">
+                <div class="ad-number">1</div>
+                <span class="ad-title">Kunst zum kleinen Preis</span>
+                <div class="ad-content">
+                    Fotos und Naturbilder von berühmten<br>
+                    KünstlerInnen und FotografInnen –<br>
+                    schon ab 30 Euro!
+                    <br><br>
+                    Kunst-Supermarkt<br>
+                    Neubaugasse 14<br>
+                    1070 Wien
+                </div>
+            </div>
+
+            <div class="ad-card">
+                <div class="ad-number">2</div>
+                <span class="ad-title">Wir suchen eine/n</span>
+                <span class="ad-subtitle">Kellnerin/Kellner</span>
+                <div class="ad-content">
+                    Hotelrestaurant<br>
+                    „Zur Goldenen Buche“<br>
+                    <br>
+                    Erfahrung im Service notwendig<br>
+                    Essen und Unterkunft gratis<br>
+                    Kontakt und Vorstellungstermine:<br>
+                    Frau Garcia
+                </div>
+                <div class="ad-footer">Tel.-Nr.: 012 785 1254</div>
+            </div>
+
+            <div class="ad-card">
+                <div class="ad-number">3</div>
+                <span class="ad-title">MEERBLICK</span>
+                <span class="ad-subtitle">Wiedereröffnung des Strandhotels</span>
+                <div class="ad-content">
+                    Große Zimmer in allen Preisklassen<br>
+                    mit Balkon oder Terrasse,<br>
+                    Frühstücksbuffet<br>
+                    <br>
+                    5 Minuten vom Strand entfernt
+                </div>
+                <div class="ad-footer">Onlinebuchung: www.hotelammeer.com</div>
+            </div>
+
+            <div class="ad-card">
+                <div class="ad-number">4</div>
+                <span class="ad-title">„Bücher-Markt“</span>
+                <div class="ad-content">
+                    Egal ob Krimi, Sachbuch, Comic oder Poesie:<br>
+                    Hier finden Sie Bücher zu verschiedenen<br>
+                    Themen und günstigen Preisen!
+                    <br><br>
+                    Jeden Freitag von 10 bis 17 Uhr<br>
+                    Stadtbibliothek Tulln
+                </div>
+            </div>
+
+            <div class="ad-card">
+                <div class="ad-number">5</div>
+                <div class="ad-content">
+                    Keine Zeit zum Einkaufen?<br>
+                    Keine Lust zu kochen?<br>
+                    Italienische Küche<br>
+                    auf Bestellung bei<br>
+                    <strong>Bellini!</strong>
+                    <br><br>
+                    Rufen Sie uns an: 01 344 677<br>
+                    Wir bieten an: Pasta, Pizza,<br>
+                    Fleisch- und Fischgerichte
+                </div>
+            </div>
+
+            <div class="ad-card">
+                <div class="ad-number">6</div>
+                <span class="ad-title">Obst und Gemüse</span>
+                <div class="ad-content">
+                    Biologisch und frisch,
+                    direkt vom Bauernhof!
+                    <br><br>
+                    Jeden Samstag Gemüse- und<br>
+                    Obstmarkt von 8 bis 14 Uhr<br>
+                    am Hauptplatz
+                    <br>
+                    Bio-Fleisch auf Vorbestellung
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Aufgabe 2: Anzeigen & Fragen</div>
+        <div class="ads-grid" id="teil2-pairs">
+            <!-- Anzeige 1 -->
+            <div class="ad-card">
+                <span class="ad-title">Sprachkurse an der</span>
+                <span class="ad-subtitle">SPRACHSCHULE OLYMP</span>
+                <div class="ad-content">
+                    Wir bieten Kurse für folgende Sprachen:<br>
+                    <strong>Deutsch, Englisch, Französisch,</strong><br>
+                    Russisch, Slowenisch, Türkisch,<br>
+                    Polnisch, Tschechisch und Slowakisch.
+                    <br><br>
+                    Kurse: Dienstag und Donnerstag, 13 bis 16 Uhr
+                    <br><br>
+                    Sprachschule Olymp<br>
+                    Oberbergerstraße 17<br>
+                    Tel: 313 56 72
+                </div>
+                
+
+                <div class="yn-card">
+                    <div class="yn-question">1. Kann man in der Sprachschule Griechisch lernen?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-1-true"><input type="radio" name="yn-1" value="true"
+                                onchange="updateRadioSelection(1, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-1-false"><input type="radio" name="yn-1" value="false"
+                                onchange="updateRadioSelection(1, false)"> NEIN</label>
+                        <span id="yn-feedback-1" class="feedback-msg"></span>
+                    </div>
+                </div>
+                <div class="yn-card">
+                    <div class="yn-question">2. Gibt es am Donnerstagabend Kurse?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-2-true"><input type="radio" name="yn-2" value="true"
+                                onchange="updateRadioSelection(2, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-2-false"><input type="radio" name="yn-2" value="false"
+                                onchange="updateRadioSelection(2, false)"> NEIN</label>
+                        <span id="yn-feedback-2" class="feedback-msg"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anzeige 2 -->
+            <div class="ad-card">
+                <span class="ad-title">Tiere suchen ein Zuhause</span>
+                <div class="ad-content">
+                    Über 500 Tiere im neuen<br>
+                    Tierschutzzentrum in<br>
+                    Wien-Donaustadt
+                    <br><br>
+                    Besuchen Sie uns.<br>
+                    Di und Do: 15 bis 17 Uhr<br>
+                    Fr und Sa: 13 bis 17 Uhr
+                </div>
+                <div class="ad-footer">Informationen und Kontakt: 01 277 55<br>www.tierquartier.at</div>
+
+                <div class="yn-card">
+                    <div class="yn-question">3. Kann man jeden Tag ins Tierschutzzentrum gehen?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-3-true"><input type="radio" name="yn-3" value="true"
+                                onchange="updateRadioSelection(3, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-3-false"><input type="radio" name="yn-3" value="false"
+                                onchange="updateRadioSelection(3, false)"> NEIN</label>
+                        <span id="yn-feedback-3" class="feedback-msg"></span>
+                    </div>
+                </div>
+                <div class="yn-card">
+                    <div class="yn-question">4. Kann man im Tierschutzzentrum anrufen?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-4-true"><input type="radio" name="yn-4" value="true"
+                                onchange="updateRadioSelection(4, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-4-false"><input type="radio" name="yn-4" value="false"
+                                onchange="updateRadioSelection(4, false)"> NEIN</label>
+                        <span id="yn-feedback-4" class="feedback-msg"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anzeige 3 -->
+            <div class="ad-card">
+                <span class="ad-title">Spezialkurs:</span>
+                <span class="ad-subtitle">SCHREIBEN IM ALLTAG</span>
+                <div class="ad-content">
+                    Hier lernen Sie, wie man z. B.:<br>
+                    ✗ ein Formular ausfüllt,<br>
+                    ✗ einen kurzen Brief oder<br>
+                    ✗ eine Entschuldigung für das<br>
+                    kranke Kind in der Schule schreibt.
+                    <br><br>
+                    Volkshochschule Süd, Raum 3<br>
+                    10 Abende je 2 Stunden<br>
+                    ab Montag, 17–19 Uhr
+                </div>
+                <div class="ad-footer">Tel. Anmeldung unter 45 67 988</div>
+
+                <div class="yn-card">
+                    <div class="yn-question">5. Ist der Schreibkurs für Kinder?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-5-true"><input type="radio" name="yn-5" value="true"
+                                onchange="updateRadioSelection(5, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-5-false"><input type="radio" name="yn-5" value="false"
+                                onchange="updateRadioSelection(5, false)"> NEIN</label>
+                        <span id="yn-feedback-5" class="feedback-msg"></span>
+                    </div>
+                </div>
+                <div class="yn-card">
+                    <div class="yn-question">6. Ist der Kurs am Vormittag?</div>
+                    <div class="yn-options">
+                        <label class="yn-option" id="label-yn-6-true"><input type="radio" name="yn-6" value="true"
+                                onchange="updateRadioSelection(6, true)"> JA</label>
+                        <label class="yn-option" id="label-yn-6-false"><input type="radio" name="yn-6" value="false"
+                                onchange="updateRadioSelection(6, false)"> NEIN</label>
+                        <span id="yn-feedback-6" class="feedback-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Aufgabe 3: Texte & Bilder</div>
+        <div id="aufgabe3-questions"></div>
+
+        <div class="section-title">Aufgabe 3: Bilder</div>
+        <div class="ads-grid" id="aufgabe3-images">
+            <div class="ad-card image-card">
+                <div class="ad-number">1</div>
+                <img class="a3-img" src="l/auf3/im/1.png" alt="Bild 1">
+            </div>
+            <div class="ad-card image-card">
+                <div class="ad-number">2</div>
+                <img class="a3-img" src="l/auf3/im/2.png" alt="Bild 2">
+            </div>
+            <div class="ad-card image-card">
+                <div class="ad-number">3</div>
+                <img class="a3-img" src="l/auf3/im/3.png" alt="Bild 3">
+            </div>
+            <div class="ad-card image-card">
+                <div class="ad-number">4</div>
+                <img class="a3-img" src="l/auf3/im/4.png" alt="Bild 4">
+            </div>
+            <div class="ad-card image-card">
+                <div class="ad-number">5</div>
+                <img class="a3-img" src="l/auf3/im/5.png" alt="Bild 5">
+            </div>
+            <div class="ad-card image-card">
+                <div class="ad-number">6</div>
+                <img class="a3-img" src="l/auf3/im/6.png" alt="Bild 6">
+            </div>
+        </div>
+
+        <button id="end-test-btn" class="primary-btn" onclick="checkAnswers()">Prüfung einreichen</button>
+        <div style="height: 60px;"></div>
+        <div
+            style="text-align: right; color: var(--accent); font-weight: 700; letter-spacing: 0.12em; margin-bottom: 2rem; font-size: 0.85rem;">
+            iut</div>
+    </div>
+
+    <div id="modal-overlay" onclick="closeModal()"></div>
+    <div id="result-modal">
+        <h2 id="modal-title">Ergebnis</h2>
+        <div id="modal-body">
+            <p id="modal-score"></p>
+            <div id="admin-score" class="admin-only">
+                <p id="score-text"></p>
+            </div>
+            <p id="save-status" style="margin-top: 1rem; font-weight: 600;"></p>
+        </div>
+        <button class="primary-btn" style="margin-top: 1rem;" onclick="closeModal()">Schließen</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // IMPORTANT: Replace this URL with your Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpHk8uLcCs1A9KVWRe_eOcdRGmmV651zS-mL30-Ur7rDZupDaAp46FgBYOQoxdGG4m/exec';
+
+        const questions = [
+            { id: 'A', text: "Sie haben keine Zeit zum Einkaufen. Sie möchten Essen bestellen.", correct: 5 },
+            { id: 'B', text: "Sie möchten am Samstag frisches Obst und Gemüse kaufen.", correct: 6 },
+            { id: 'C', text: "Sie möchten Fotos und Naturbilder günstig kaufen.", correct: 1 },
+            { id: 'D', text: "Sie möchten Bücher kaufen oder tauschen.", correct: 4 },
+            { id: 'E', text: "Sie suchen ein Hotel am Strand, mit Balkon oder Terrasse.", correct: 3 }
+        ];
+
+        const teil2Questions = [
+            { id: 1, correct: false },
+            { id: 2, correct: true },
+            { id: 3, correct: false },
+            { id: 4, correct: true },
+            { id: 5, correct: false },
+            { id: 6, correct: false }
+        ];
+
+        const aufgabe3Questions = [
+            {
+                id: 'A',
+                text: "Machen Sie Pause und spielen Sie Tischtennis!<br><small>Ab sofort finden Sie in unserem Fitnessraum mehrere Tischtennistische. Denn: Sport in der Arbeitspause hält gesund und macht Spaß.</small>",
+                correct: 4
+            },
+            {
+                id: 'B',
+                text: "Sehr geehrte Hausbewohner!<br><small>Bitte respektieren Sie die Ruhezeiten: zu Mittag und nach 10 Uhr abends: <strong>KEINE LAUTE MUSIK IM HAUS!</strong></small>",
+                correct: 1
+            },
+            {
+                id: 'C',
+                text: "Für gesunde Küche am Arbeitsplatz!<br><small>Sie möchten in der Mittagspause etwas kochen? Kein Problem! Im 1. Stock finden Sie eine Küche mit Mikrowelle, Herd und Kühlschrank.</small>",
+                correct: 2
+            },
+            {
+                id: 'D',
+                text: "Hände waschen schützt vor Grippe!<br><small>In Grippezeiten ist es sehr wichtig, regelmäßig die Hände zu waschen – besonders vor dem Essen.</small>",
+                correct: 3
+            },
+            {
+                id: 'E',
+                text: "Die Waschmaschine ist für alle Hausbewohner da!<br><small>Bevor Sie Ihre Wäsche waschen: Schreiben Sie Ihren Namen in den Wochenplan!</small>",
+                correct: 6
+            }
+        ];
+
+        function renderQuestions() {
+            const questionsContainer = document.getElementById('questions-container');
+            questions.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'question-card';
+                div.innerHTML = `
+                <div class="question-text"><span>${q.id}</span> ${q.text}</div>
+                <div class="question-input">
+                    <label>Anzeige Nr.:</label>
+                    <div style="display:flex; align-items:center;">
+                        <select id="select-${q.id}">
+                            <option value="">- ? -</option>
+                            ${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n}</option>`).join('')}
+                        </select>
+                        <span id="feedback-${q.id}" class="feedback-msg"></span>
+                    </div>
+                </div>
+            `;
+                questionsContainer.appendChild(div);
+            });
+        }
+
+        function renderAufgabe3() {
+            const container = document.getElementById('aufgabe3-questions');
+            aufgabe3Questions.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'question-card';
+                div.innerHTML = `
+                <div class="question-text"><span>${q.id}</span> <div class="a3-text">${q.text}</div></div>
+                <div class="question-input">
+                    <label>Bild Nr.:</label>
+                    <div style="display:flex; align-items:center;">
+                        <select id="select-a3-${q.id}">
+                            <option value="">- ? -</option>
+                            ${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n}</option>`).join('')}
+                        </select>
+                        <span id="feedback-a3-${q.id}" class="feedback-msg"></span>
+                    </div>
+                </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateRadioSelection(id, val) {
+            document.getElementById(`label-yn-${id}-true`).classList.toggle('selected', val === true);
+            document.getElementById(`label-yn-${id}-false`).classList.toggle('selected', val === false);
+        }
+
+        function checkAnswers() {
+            // Aufgabe 1: Count correct answers
+            let aufgabe1Correct = 0;
+            questions.forEach(q => {
+                const select = document.getElementById(`select-${q.id}`);
+                const val = parseInt(select.value);
+                if (val === q.correct) aufgabe1Correct++;
+            });
+
+            // Aufgabe 2: Count correct answers
+            let aufgabe2Correct = 0;
+            teil2Questions.forEach(q => {
+                const checked = document.querySelector(`input[name="yn-${q.id}"]:checked`);
+                const val = checked ? checked.value === 'true' : null;
+                if (val === q.correct) aufgabe2Correct++;
+            });
+
+            // Aufgabe 3: Count correct answers
+            let aufgabe3Correct = 0;
+            aufgabe3Questions.forEach(q => {
+                const select = document.getElementById(`select-a3-${q.id}`);
+                const val = parseInt(select.value);
+                if (val === q.correct) aufgabe3Correct++;
+            });
+
+            // Calculate points based on marking scheme (each Aufgabe worth 10 points)
+            const aufgabe1Points = [0, 2, 4, 6, 8, 10][aufgabe1Correct] || 0;
+            const aufgabe2Points = aufgabe2Correct === 6 ? 10 : aufgabe2Correct === 5 ? 8 : aufgabe2Correct === 4 ? 6 : aufgabe2Correct === 3 ? 4 : aufgabe2Correct === 2 ? 2 : 0;
+            const aufgabe3Points = [0, 2, 4, 6, 8, 10][aufgabe3Correct] || 0;
+
+            const totalPoints = aufgabe1Points + aufgabe2Points + aufgabe3Points;
+            const maxPoints = 30;
+
+            // Show submission confirmation modal
+            document.getElementById('modal-title').textContent = 'Prüfung eingereicht';
+            document.getElementById('modal-score').textContent = 'Ihre Antworten wurden erfolgreich eingereicht. Vielen Dank!';
+            document.getElementById('modal-overlay').style.display = 'block';
+            document.getElementById('result-modal').style.display = 'block';
+            
+            // Hide admin score for students
+            const scoreTextEl = document.getElementById('score-text');
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === '1' && scoreTextEl) {
+                const detailText = `Aufgabe 1: ${aufgabe1Points}/10 Punkte (${aufgabe1Correct}/5 richtig)\nAufgabe 2: ${aufgabe2Points}/10 Punkte (${aufgabe2Correct}/6 richtig)\nAufgabe 3: ${aufgabe3Points}/10 Punkte (${aufgabe3Correct}/5 richtig)`;
+                scoreTextEl.innerHTML = detailText.replace(/\n/g, '<br>');
+                document.getElementById('admin-score').style.display = 'block';
+            }
+
+            // Send data to Google Sheets
+            sendToGoogleSheets({
+                name: document.getElementById('user-name').value,
+                email: document.getElementById('user-email').value,
+                aufgabe1: aufgabe1Points,
+                aufgabe2: aufgabe2Points,
+                aufgabe3: aufgabe3Points,
+                score: totalPoints
+            });
+        }
+
+        function sendToGoogleSheets(data) {
+            const statusEl = document.getElementById('save-status');
+            statusEl.style.color = 'var(--muted)';
+            statusEl.textContent = 'Speichern...';
+
+            if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                statusEl.style.color = 'var(--bad)';
+                statusEl.textContent = '⚠️ Google Script URL nicht konfiguriert';
+                return;
+            }
+
+            // Add sheet name for LESEN
+            data.sheet = 'LES';
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                statusEl.style.color = 'var(--good)';
+                statusEl.textContent = '✓ Ergebnis erfolgreich gespeichert!';
+            })
+            .catch(error => {
+                statusEl.style.color = 'var(--bad)';
+                statusEl.textContent = '✗ Fehler beim Speichern';
+                console.error('Error:', error);
+            });
+        }
+
+        renderQuestions();
+        renderAufgabe3();
+        initCommon();
+
+        // Auto-fill name and email from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const userName = urlParams.get('name');
+        const userEmail = urlParams.get('email');
+        
+        if (userName) {
+            document.getElementById('user-name').value = userName;
+            document.getElementById('user-name').readOnly = true;
+            document.getElementById('user-name').style.backgroundColor = '#f5f5f5';
+        }
+        
+        if (userEmail) {
+            document.getElementById('user-email').value = userEmail;
+            document.getElementById('user-email').readOnly = true;
+            document.getElementById('user-email').style.backgroundColor = '#f5f5f5';
+        }
+    </script>
+
+</body>
+
+</html>
